@@ -185,4 +185,46 @@ async function loadRanks(){
 }
 rankCategories.forEach(c=>{const b=node('button',c.label);b.type='button';b.dataset.category=c.id;b.setAttribute('aria-pressed',String(c.id===rankCategory));b.onclick=()=>{rankCategory=c.id;drawRanks();};$('rankCategories').append(b);});
 $('playerForm').onsubmit=e=>{e.preventDefault();loadPlayer($('playerName').value)};$('refreshPlayer').onclick=()=>loadPlayer($('playerName').value);$('clearPlayer').onclick=()=>{requestNumber++;profile=null;$('playerName').value='';$('playerDetails').hidden=true;$('collectionControls').hidden=true;$('collectionFilter').value='all';$('profileStatus').textContent='';const u=new URL(location.href);u.searchParams.delete('player');history.replaceState(null,'',u);render();drawRanks()};$('collectionFilter').onchange=render;$('refreshRanks').onclick=loadRanks;const initial=new URLSearchParams(location.search).get('player');if(initial)loadPlayer(initial);loadRanks();setInterval(()=>{if(!document.hidden)loadRanks();},60000);setInterval(()=>{if(profile&&!document.hidden)loadPlayer(profile.username,true);},30000);
-</script></body></html>
+</script>
+ <footer style="
+    margin-top: 40px;
+    padding: 25px 15px;
+    text-align: center;
+    background: #0b1118;
+    border-top: 2px solid #53fc18;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+">
+
+    <h2 style="color: #53fc18; margin: 0;">
+        COOP SQUAD FISHING™
+    </h2>
+
+    <p>
+        © 2026 Coopology. All rights reserved.
+    </p>
+
+    <p style="color: #aab4c0; font-size: 13px;">
+        Original copyright-protected content owned by
+        Coopology is reserved. Unauthorized reproduction,
+        redistribution or commercial use is prohibited,
+        except as permitted by law or applicable licenses.
+    </p>
+
+    <p style="font-size: 13px;">
+        Developed and maintained by Coopology.
+        <br>
+        Built for the Coop Squad community.
+    </p>
+
+    <a href="https://kick.com/coopology"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color: #53fc18; font-weight: bold;">
+        KICK.COM/COOPOLOGY
+    </a>
+
+</footer>
+</body>
+</html>
